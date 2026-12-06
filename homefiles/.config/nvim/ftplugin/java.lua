@@ -14,7 +14,10 @@ local bundles       = fn.glob(extension_dir .. "/vscjava.vscode-java-debug/serve
 local test_bundles  = fn.glob(extension_dir .. "/vscjava.vscode-java-test/server/*.jar", true, true)
 for _, bundle in ipairs(test_bundles) do
   local name = fn.fnamemodify(bundle, ":t")
-  if name ~= "com.microsoft.java.test.runner-jar-with-dependencies.jar" and name ~= "jacocoagent.jar" then
+  if name ~= "com.microsoft.java.test.runner-jar-with-dependencies.jar"
+    and name ~= "jacocoagent.jar"
+    -- Temporary until JDT LS includes the fix for duplicate ASM 9.10.1 bundles (eclipse-jdtls/eclipse.jdt.ls#4005).
+    and name ~= "org.objectweb.asm_9.10.1.jar" then
     table.insert(bundles, bundle)
   end
 end
