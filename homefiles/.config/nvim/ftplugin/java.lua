@@ -5,6 +5,11 @@ bo.shiftwidth  = 4
 bo.softtabstop = 4
 bo.expandtab   = true
 
+-- An unnamed buffer has the invalid file:// URI, even when its directory has a project root.
+if vim.api.nvim_buf_get_name(0) == "" then
+  return
+end
+
 local root_dir = vim.fs.root(0, { ".git", "pom.xml" })
 if not root_dir then
   return
@@ -29,6 +34,8 @@ local config =
   }
 , root_dir = root_dir
 , init_options = { bundles = bundles }
+-- Bundles are set at startup; JDT LS has no additional bundles to reload.
+, commands = { ["_java.reloadBundles.command"] = function () return {} end }
 }
 
 local jdtls = require "jdtls"
