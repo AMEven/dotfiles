@@ -261,16 +261,6 @@ U.map { "c", "<C-b>", "<Left>" }
 U.map { "c", "<C-f>", "<Right>" }
 U.map { "c", "<A-b>", "<S-Left>" }
 U.map { "c", "<A-f>", "<S-Right>" }
--- debugger actions.
--- normal actions
-U.map { "n", "<leader>dd", function ()
-        local dap = require "dap"
-        dap.set_breakpoint()
-        dap.continue()
-      end
-    }
--- inspections.
-U.map { "n", "<leader>db", function () require "dap".toggle_breakpoint() end }
 
 -- textobjects selections.
 U.map { { "x", "o" }, "af", mk_select "@function.outer" }

@@ -429,7 +429,7 @@ return
       local dap    = require "dap"
       local mode   = require "dap-mode"
       local keymap =
-      { continue          = { "dd", "c" }
+      { continue          = "c"
       , pause             = "p"
       , set_breakpoint    = "a"
       , toggle_breakpoint = "db"
@@ -453,22 +453,21 @@ return
 
       dap.listeners.before.attach.uiconfig = uiconfig
       dap.listeners.before.launch.uiconfig = uiconfig
+
+      U.map { "n", "<leader>dd", dap.continue }
+      U.map { "n", "<leader>db", dap.toggle_breakpoint }
+
+      U.sethl("debugPC", { link = "Visual" })
     end
   }
 , { "igorlfs/nvim-dap-view"
   , dependencies = { "mfussenegger/nvim-dap" }
-  , opts = {
-      auto_toggle = true
-    }
-  }
-, { "theHamsta/nvim-dap-virtual-text"
-  , dependencies = { "mfussenegger/nvim-dap" }
   , opts =
-    { virt_text_pos = "eol"
-      ---@diagnostic disable-next-line: unused
-    , display_callback = function (variable, buf, stackframe, node, options)
-        return variable.value:gsub("%s+", " ")
-      end
+    { auto_toggle = "keep_terminal"
+    , virtual_text =
+      { enabled  = true
+      , position = "eol"
+      }
     }
   }
 , { "nvim-mini/mini-git"
